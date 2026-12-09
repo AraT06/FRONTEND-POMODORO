@@ -92,6 +92,8 @@ span {
 }
 
 .stages li {
+  display: grid;
+  gap: .15rem;
   border-radius: 999px;
   padding: 0.55rem 0.4rem;
   color: var(--ink-soft);
@@ -99,6 +101,9 @@ span {
   font-size: 0.75rem;
   text-align: center;
 }
+
+.stages li b { font-size: .75rem; }
+.stages li span { font-size: .65rem; }
 
 .stages li.active {
   color: white;

@@ -33,7 +33,10 @@ export class Chatbot {
     this.messages.update((items) => [...items, { author: 'user', text: message }]);
     this.draft.set('');
     this.sending.set(true);
-    const reply = await this.chatService.ask(message);
+    const history = this.messages()
+      .slice(-8)
+      .map((item) => ({ role: item.author === 'user' ? 'user' as const : 'assistant' as const, content: item.text }));
+    const reply = await this.chatService.ask(message, history);
     this.messages.update((items) => [...items, { author: 'bot', text: reply }]);
     this.sending.set(false);
   }

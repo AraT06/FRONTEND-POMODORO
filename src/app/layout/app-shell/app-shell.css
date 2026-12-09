@@ -7,11 +7,11 @@
 .shell {
   display: grid;
   grid-template-columns: clamp(205px, 18vw, 245px) minmax(0, 1fr);
-  min-height: calc(100vh - 2.8rem);
+  height: calc(100vh - 2.8rem);
   overflow: hidden;
   border-radius: 38px;
-  background: rgba(235, 251, 250, 0.82);
-  box-shadow: 0 28px 90px rgba(17, 74, 78, 0.16);
+  background: #fbf4f1;
+  box-shadow: 0 28px 90px rgba(71, 44, 75, 0.16);
 }
 
 .sidebar {
@@ -20,9 +20,11 @@
   gap: 2rem;
   padding: 1.6rem;
   min-width: 0;
+  min-height: 0;
+  height: 100%;
   overflow-y: auto;
   border-right: 1px solid var(--line);
-  background: rgba(232, 248, 248, 0.7);
+  background: linear-gradient(180deg, rgba(224, 246, 239, .92), rgba(246, 239, 255, .78));
 }
 
 .brand,
@@ -42,7 +44,7 @@ nav a span {
   height: 2rem;
   place-items: center;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.66);
 }
 
 .brand strong {
@@ -75,18 +77,26 @@ nav a {
   background: transparent;
   text-align: left;
   text-decoration: none;
+  transition: transform .2s ease, background .2s ease, color .2s ease;
+}
+
+nav a:hover {
+  color: var(--ink);
+  background: rgba(255, 255, 255, .62);
+  transform: translateX(3px);
 }
 
 nav a.active {
   color: white;
-  background: var(--teal);
+  background: linear-gradient(135deg, #5ba99a, #8b70b5);
+  box-shadow: 0 10px 22px rgba(91, 169, 154, .22);
 }
 
 .sidebar__card {
   margin-top: auto;
   border-radius: 26px;
   padding: 1rem;
-  background: linear-gradient(145deg, var(--aqua), rgba(255, 255, 255, 0.7));
+  background: linear-gradient(145deg, var(--peach), #e8d9f6);
 }
 
 .sidebar__card span,
@@ -104,8 +114,14 @@ nav a.active {
 
 .workspace {
   min-width: 0;
+  min-height: 0;
+  height: 100%;
   overflow-x: hidden;
+  overflow-y: auto;
   padding: 1.55rem;
+  background:
+    radial-gradient(circle at 90% 0%, rgba(214, 198, 240, .38), transparent 30rem),
+    linear-gradient(180deg, #fbf4f1 0%, #f5f4ee 48%, #f1edf8 100%);
 }
 
 .topbar,
@@ -125,7 +141,7 @@ nav a.active {
   border: 1px solid var(--line);
   border-radius: 999px;
   padding: 0.72rem 1rem;
-  background: rgba(255, 255, 255, 0.58);
+  background: rgba(255, 255, 255, 0.72);
 }
 
 .search input {
@@ -186,6 +202,12 @@ h1 {
 @media (max-width: 1150px) {
   .shell {
     grid-template-columns: 1fr;
+    height: auto;
+  }
+
+  .sidebar,
+  .workspace {
+    height: auto;
   }
 
   .sidebar {
@@ -219,6 +241,7 @@ h1 {
   }
 
   .shell {
+    height: auto;
     min-height: 100vh;
     border-radius: 0;
   }

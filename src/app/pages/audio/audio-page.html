@@ -12,10 +12,6 @@
   </app-glass-panel>
 
   <app-glass-panel title="Perfil actual" action="•••">
-    <div class="profile-card">
-      <span>{{ state.activeWeather().label }}</span>
-      <strong>{{ state.activeWeather().city }}</strong>
-      <p>El volumen visual se ajusta desde los controles locales. Después se conectará al motor Web Audio.</p>
-    </div>
+    <app-ambient-scene [weather]="state.activeWeather()" />
   </app-glass-panel>
 </section>

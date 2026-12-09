@@ -15,12 +15,12 @@
     }
   </svg>
   <div>
-    <strong>{{ stage().label }}</strong>
+     <strong>{{ stage().label }} · {{ stage().name }}</strong>
     <span>{{ stage().description }}</span>
   </div>
   <ol class="stages">
-    @for (item of stages; track item; let index = $index) {
-      <li [class.active]="index <= activeStageIndex()">{{ item }}</li>
+     @for (item of stages; track item.label; let index = $index) {
+       <li [class.active]="index <= activeStageIndex()"><b>{{ item.label }}</b><span>{{ item.name }}</span></li>
     }
   </ol>
 </div>

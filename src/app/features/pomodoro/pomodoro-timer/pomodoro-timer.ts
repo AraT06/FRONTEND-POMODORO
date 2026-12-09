@@ -18,6 +18,7 @@ export class PomodoroTimer {
     return `${minutes}:${seconds}`;
   });
   private interval: ReturnType<typeof setInterval> | undefined;
+  private endAt = 0;
   private readonly destroyRef = inject(DestroyRef);
 
   constructor() {
@@ -34,8 +35,9 @@ export class PomodoroTimer {
     }
 
     this.running.set(true);
+    this.endAt = Date.now() + this.remaining() * 1000;
     this.interval = setInterval(() => {
-      const next = this.remaining() - 1;
+      const next = Math.ceil((this.endAt - Date.now()) / 1000);
       if (next <= 0) {
         this.complete();
         return;
@@ -80,5 +82,6 @@ export class PomodoroTimer {
       clearInterval(this.interval);
       this.interval = undefined;
     }
+    this.endAt = 0;
   }
 }

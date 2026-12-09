@@ -39,6 +39,13 @@
   background: linear-gradient(135deg, #bdc7fa, var(--lavender));
 }
 
+.stat-card--lime,
+.stat-card--mint,
+.stat-card--rose,
+.stat-card--lavender {
+  box-shadow: 0 14px 28px rgba(71, 44, 75, .08);
+}
+
 .stat-card__top {
   display: flex;
   align-items: center;

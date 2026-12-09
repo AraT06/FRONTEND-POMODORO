@@ -13,16 +13,21 @@ export class ProgressTree {
   readonly stage = computed(() => {
     const depth = this.depth();
     if (depth <= 0) {
-      return { label: 'Semilla', description: 'Primer inicio de enfoque', canopy: 18 };
+      return { label: 'Fase 1', name: 'Semilla', description: 'Primer inicio de enfoque', canopy: 18 };
     }
     if (depth < 3) {
-      return { label: 'Brote', description: 'El hábito empieza a crecer', canopy: 30 };
+      return { label: 'Fase 2', name: 'Brote', description: 'El hábito empieza a crecer', canopy: 30 };
     }
     if (depth < 6) {
-      return { label: 'Árbol joven', description: 'Sesiones constantes', canopy: 48 };
+      return { label: 'Fase 3', name: 'Árbol joven', description: 'Sesiones constantes', canopy: 48 };
     }
-    return { label: 'Árbol maduro', description: 'Rutina consolidada', canopy: 64 };
+    return { label: 'Fase 4', name: 'Árbol maduro', description: 'Rutina consolidada', canopy: 64 };
   });
-  readonly stages = ['Semilla', 'Brote', 'Árbol joven', 'Árbol maduro'];
-  readonly activeStageIndex = computed(() => this.stages.indexOf(this.stage().label));
+  readonly stages = [
+    { label: 'Fase 1', name: 'Semilla' },
+    { label: 'Fase 2', name: 'Brote' },
+    { label: 'Fase 3', name: 'Árbol joven' },
+    { label: 'Fase 4', name: 'Árbol maduro' }
+  ];
+  readonly activeStageIndex = computed(() => this.stages.findIndex((item) => item.label === this.stage().label));
 }
